@@ -1,0 +1,135 @@
+/* ——— CSS Variables (L’Oréal) ——— */
+:root{
+  --brand-black:#0e0e0e;
+  --brand-white:#ffffff;
+  --brand-gray:#737373;
+  --brand-soft:#f7f7f7;
+  --brand-gold:#c9a875;            /* tasteful accent */
+  --radius-xl:18px;
+  --radius-md:12px;
+  --shadow-soft:0 8px 24px rgba(0,0,0,.08);
+  --shadow-card:0 10px 30px rgba(0,0,0,.10);
+}
+
+/* reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* background with luxe band */
+body{
+  font-family:"Montserrat", Arial, Helvetica, sans-serif;
+  color:var(--brand-black);
+  background:linear-gradient(180deg,#fff 0%,#fff 50%,#fafafa 100%);
+}
+
+/* thin gold bar at very top */
+.brand-bar{
+  height:6px;
+  background:linear-gradient(90deg,var(--brand-gold),#d8b98a,var(--brand-gold));
+  box-shadow:0 2px 0 rgba(0,0,0,.04);
+}
+
+.page-wrapper{ width:92%; max-width:980px; margin:0 auto; }
+
+/* ——— Header ——— */
+.site-header{ padding:38px 0 10px; }
+.brand-lockup{ display:flex; align-items:center; gap:18px; }
+.brand-logo{ height:48px; width:auto; filter:contrast(1.1); }
+.brand-text .site-title{ font-size:28px; font-weight:700; letter-spacing:.3px; }
+.site-subtitle{ margin-top:6px; color:var(--brand-gray); font-size:14px; }
+
+/* ——— Card shell ——— */
+.card{
+  background:var(--brand-white);
+  border-radius:var(--radius-xl);
+  border:1px solid #e9e9e9;
+  box-shadow:var(--shadow-card);
+  padding:18px;
+}
+.card-title{
+  display:flex; align-items:center; gap:10px;
+  font-weight:700; letter-spacing:.3px; margin-bottom:8px;
+}
+.card-title .dot{
+  width:10px; height:10px; border-radius:50%;
+  background:var(--brand-gold); box-shadow:0 0 0 3px rgba(201,168,117,.15);
+}
+
+/* ——— Chat ——— */
+.chatbox{ margin:16px 0 36px; }
+.chat-window{
+  height:460px;
+  border-radius:var(--radius-xl);
+  padding:18px;
+  font-size:16px; line-height:1.55;
+  overflow-y:auto;
+  background:linear-gradient(180deg,#fcfcfc 0,#f6f6f6 100%);
+  border:1px solid #eee;
+}
+
+/* bubbles */
+.msg{
+  max-width:78%;
+  margin:10px 0;
+  padding:12px 14px;
+  border-radius:16px;
+  box-shadow:var(--shadow-soft);
+}
+.msg.user{
+  margin-left:auto;
+  background:var(--brand-black);
+  color:var(--brand-white);
+  border-top-right-radius:6px;
+}
+.msg.ai{
+  background:#fff;
+  border:1px solid #eaeaea;
+  color:#222;
+  border-top-left-radius:6px;
+}
+
+/* last question */
+.last-question{
+  margin:12px 2px 0;
+  font-size:13px; color:#666;
+  min-height:18px;
+}
+
+/* input row */
+.chat-form{ display:flex; gap:10px; margin-top:14px; }
+.chat-form input{
+  flex:1; padding:14px 14px;
+  border:1px solid #d6d6d6; border-radius:var(--radius-md);
+  font-size:16px; background:var(--brand-soft);
+}
+.chat-form input:focus{ outline:2px solid var(--brand-black); outline-offset:2px; background:#fff; }
+
+.btn{
+  font-size:18px; background:var(--brand-black); color:#fff; border:none;
+  width:52px; height:52px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:transform .06s ease, opacity .25s ease, box-shadow .25s ease;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+.btn:hover{ opacity:.95; transform:translateY(-1px) }
+.btn:active{ transform:translateY(0) }
+.btn .material-icons{ font-size:22px }
+
+/* accessibility helpers */
+.visually-hidden{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* footer */
+.site-footer{ margin:44px 0 30px; text-align:center; font-size:13px; color:#666; }
+.site-footer nav{ margin-top:10px; }
+.site-footer a{ margin:0 8px; color:var(--brand-black); text-decoration:none; }
+.site-footer a:hover{ color:#666; }
+
+/* responsive tweaks */
+@media (max-width:680px){
+  .brand-lockup{ flex-direction:column; align-items:flex-start; gap:10px; }
+  .brand-logo{ height:40px; }
+  .chat-window{ height:420px; }
+}
