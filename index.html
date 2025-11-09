@@ -4,15 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>L’Oréal Smart Product Advisor</title>
+
+    <!-- Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet" />
+    <!-- Readable, luxe typography (keeps your Montserrat fallback) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet" />
+
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <div class="brand-bar"></div>
 
-    <div class="page-wrapper">
+    <div class="page-wrapper" id="appRoot">
       <!-- Header / Branding -->
       <header class="site-header">
         <div class="brand-lockup">
@@ -24,6 +28,51 @@
         </div>
       </header>
 
+      <!-- Controls + Product Grid -->
+      <section class="card" id="catalog">
+        <div class="card-title"><span class="dot"></span> Browse Products</div>
+
+        <div class="controls-row" role="region" aria-label="Product filters">
+          <div class="control">
+            <label for="searchInput" class="visually-hidden">Search products</label>
+            <input id="searchInput" type="search" placeholder="Search products…" autocomplete="off" />
+          </div>
+
+          <div class="control">
+            <label for="categorySelect" class="visually-hidden">Category</label>
+            <button id="categorySelect" class="select-like" aria-haspopup="listbox" aria-expanded="false">
+              <span id="categoryLabel">All Categories</span>
+              <span class="material-icons chev">expand_more</span>
+            </button>
+            <ul id="categoryMenu" class="menu" role="listbox" aria-label="Categories"></ul>
+          </div>
+
+          <div class="control">
+            <button id="rtlToggle" class="btn btn-outline" type="button" title="Toggle RTL">
+              RTL
+            </button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite" aria-busy="false"></div>
+        <div id="gridStatus" class="grid-status" role="status"></div>
+      </section>
+
+      <!-- Selected Products -->
+      <section class="card" id="selectionCard" aria-live="polite">
+        <div class="card-title"><span class="dot"></span> Selected Products</div>
+        <div class="selected-actions">
+          <!-- same IDs/classes; visuals improved via CSS -->
+          <button id="generateBtn" class="btn generate" type="button">
+            <span class="material-icons">auto_awesome</span>
+            <span>Generate Routine</span>
+          </button>
+          <div class="spacer"></div>
+          <button id="clearAllBtn" class="linklike" type="button">Clear All</button>
+        </div>
+        <ul id="selectedList" class="selected-list"></ul>
+      </section>
+
       <!-- Chat Area -->
       <main>
         <section class="chatbox card">
@@ -32,8 +81,6 @@
           </div>
 
           <div id="chatWindow" class="chat-window" aria-live="polite"></div>
-
-          <!-- Requirement: show last question above response -->
           <div id="lastQuestion" class="last-question" aria-live="polite"></div>
 
           <form id="chatForm" class="chat-form">
@@ -64,6 +111,59 @@
         </nav>
       </footer>
     </div>
+
+    <!-- Optional embedded fallback product data (kept) -->
+    <script id="productsData" type="application/json">
+      {
+        "products": [
+          {
+            "id": "cerave-foaming-cleanser",
+            "brand": "CeraVe",
+            "name": "Foaming Facial Cleanser",
+            "category": "Cleanser",
+            "description": "Gentle gel cleanser with ceramides and niacinamide for normal to oily skin.",
+            "image": "",
+            "url": "https://www.cerave.com/our-products/cleansers/foaming-facial-cleanser"
+          },
+          {
+            "id": "cerave-am-spf",
+            "brand": "CeraVe",
+            "name": "AM Facial Moisturizing Lotion SPF 30",
+            "category": "Moisturizer",
+            "description": "Lightweight daytime moisturizer with SPF 30 and essential ceramides.",
+            "image": "",
+            "url": "https://www.cerave.com/our-products/moisturizers/am-facial-moisturizing-lotion-spf-30"
+          },
+          {
+            "id": "loreal-revitalift",
+            "brand": "L’Oréal Paris",
+            "name": "Revitalift 1.5% Pure Hyaluronic Acid Serum",
+            "category": "Serum",
+            "description": "Hydrating serum with pure HA to plump and visibly smooth.",
+            "image": "",
+            "url": "https://www.lorealparisusa.com/skin-care/serums/revitalift-1-5-pure-hyaluronic-acid-serum"
+          },
+          {
+            "id": "garnier-micellar",
+            "brand": "Garnier",
+            "name": "Micellar Cleansing Water",
+            "category": "Cleanser",
+            "description": "No-rinse cleansing water to remove makeup and impurities.",
+            "image": "",
+            "url": "https://www.garnierusa.com/about-our-brands/skin-care/micellar-cleansing-water"
+          },
+          {
+            "id": "lancome-uv-expert",
+            "brand": "Lancôme",
+            "name": "UV Expert Aquagel Defense SPF 50",
+            "category": "Sunscreen",
+            "description": "Broad-spectrum facial sunscreen with lightweight aqua-gel texture.",
+            "image": "",
+            "url": "https://www.lancome-usa.com/skincare/sunscreen/uv-expert-aquagel-defense"
+          }
+        ]
+      }
+    </script>
 
     <script src="script.js"></script>
   </body>
